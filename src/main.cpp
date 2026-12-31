@@ -90,7 +90,7 @@ void pollFlashButton(uint32_t now) {
     longPressCount++;
     lastEventTag = "LONG HOLD";
     pulseStatusLed(250);
-    Serial.printf("[BTN] Long press #%u (>= %lu ms)\n", longPressCount, BTN_LONG_PRESS_MS);
+    Serial.printf("[BTN] Long press #%u (>= %u ms)\n", longPressCount, (uint16_t)BTN_LONG_PRESS_MS);
   }
 }
 
@@ -118,7 +118,7 @@ void renderDiagnostics(uint32_t now) {
 
   // Live FLASH button state
   if (flashBtn.stableLow) {
-    snprintf(lineBuf, sizeof(lineBuf), "BTN: HELD (%lu ms)", now - flashBtn.pressedAtMs);
+    snprintf(lineBuf, sizeof(lineBuf), "BTN: HELD (%u ms)", (uint16_t)(now - flashBtn.pressedAtMs));
   } else {
     snprintf(lineBuf, sizeof(lineBuf), "LAST: %s", lastEventTag);
   }
