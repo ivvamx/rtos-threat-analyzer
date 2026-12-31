@@ -1,2 +1,2 @@
-# rtos-threat-monitor
-RTOS Threat Monitor
+# rtos-threat-analyzer
+RTOS Threat Analyzer
